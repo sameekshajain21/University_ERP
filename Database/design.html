@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ERP UI Preview</title>
+<style>
+:root {
+  --font: "Segoe UI", "Inter", system-ui, sans-serif;
+  --radius-lg: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 14px 36px rgba(0,0,0,0.2);
+  --shadow-soft: 0 10px 24px rgba(0,0,0,0.12);
+}
+/* ---------- Split Screen ---------- */
+body { margin:0; display:flex; height:100vh; font-family:var(--font); }
+.preview { flex:1; overflow:auto; padding:24px 28px; }
+.section { display:grid; gap:16px; margin-top:12px; }
+.row { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+
+/* ---------- Aurora Dark ---------- */
+#a { background: radial-gradient(circle at 20% 20%, rgba(33,212,253,0.08), transparent 35%), linear-gradient(145deg,#141C27,#1E2C3D); color:#EAF4FF; }
+#a .card { background: rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.08); backdrop-filter: blur(12px); }
+#a .title { color:#21D4FD; }
+#a .btn-primary { background:#21D4FD; color:#0A141F; }
+#a .btn-ghost { border:1px solid rgba(255,255,255,0.25); color:#EAF4FF; }
+#a .chip { background: rgba(33,212,253,0.16); color:#8BE5FF; }
+#a table thead { background: rgba(255,255,255,0.08); }
+#a table tbody tr:nth-child(even){ background:rgba(255,255,255,0.04);}
+#a .hero { border:1px solid rgba(255,255,255,0.18); }
+
+/* ---------- Quartz Light ---------- */
+#b { background: linear-gradient(145deg,#F7F5F2,#ECE8E3); color:#1E2430; }
+#b .card { background:#FFFFFF; border:1px solid #ECE8E3; box-shadow: var(--shadow-soft); }
+#b .title { color:#FFB347; }
+#b .btn-primary { background:#FFB347; color:#1E2430; }
+#b .btn-ghost { border:1px solid #CED3DA; color:#1E2430; background:rgba(0,0,0,0.02);}
+#b .chip { background: rgba(255,179,71,0.15); color:#C06A00; }
+#b table thead { background:#F2EFEB; }
+#b table tbody tr:nth-child(even){ background:#F9F7F4;}
+#b .hero { border:1px solid #E7E2DB; }
+
+/* ---------- Shared ---------- */
+.hero { border-radius:22px; padding:22px; box-shadow: var(--shadow); }
+.card { border-radius: var(--radius-lg); padding:18px 16px; box-shadow: var(--shadow-soft); }
+h1,h2,h3 { margin:0 0 10px; letter-spacing:-0.2px; }
+p { margin:6px 0 0; opacity:0.86; }
+.btn-row { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+.btn { padding:11px 16px; border-radius:999px; border:none; font-weight:600; cursor:pointer; transition:transform 0.1s ease, box-shadow 0.15s ease; }
+.btn:hover { transform:translateY(-1px); box-shadow:0 8px 18px rgba(0,0,0,0.18); }
+.btn-ghost { background:transparent; }
+.grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+.chip { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+.table-card { padding:0; overflow:hidden; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { padding:12px 14px; text-align:left; }
+th { font-weight:700; }
+.header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; }
+.header h3 { margin:0; }
+.input { padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:inherit; width:100%; }
+#b .input { background:#FFF; border:1px solid #DAD4CC; }
+.nav { display:flex; gap:10px; flex-wrap:wrap; }
+.nav .btn { border-radius:12px; }
+.badge { padding:4px 8px; border-radius:8px; font-size:11px; font-weight:700; background:rgba(0,0,0,0.12); }
+</style>
+</head>
+<body>
+<div id="a" class="preview">
+  <h2 class="title">Option A · Aurora Dark</h2>
+  <div class="section">
+    <div class="hero">
+      <div class="header">
+        <div>
+          <h3>Role Selection</h3>
+          <p>Pick a role to continue.</p>
+        </div>
+        <div class="nav">
+          <span class="badge">Dark · Frosted</span>
+          <span class="badge">Teal Accent</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="card">
+          <h3>Admin</h3><p>Manage courses, sections, settings.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary">Enter as Admin</button>
+            <span class="chip">Full Access</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Instructor</h3><p>Sections, components, scores, grades.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary">Enter as Instructor</button>
+            <span class="chip">Assessments</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Student</h3><p>Register, drop, timetable, transcript.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary">Enter as Student</button>
+            <span class="chip">Self Service</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <h3>Login</h3>
+        <div class="grid">
+          <input class="input" placeholder="Username">
+          <input class="input" placeholder="Password" type="password">
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary">Login</button>
+          <button class="btn btn-ghost">Back</button>
+        </div>
+        <p style="margin-top:8px; color:#FFB347;">Inline validation shown here if needed.</p>
+      </div>
+      <div class="card">
+        <h3>Maintenance & Deadlines</h3>
+        <p>Toggle maintenance, set add/drop deadlines.</p>
+        <div class="btn-row">
+          <span class="chip" style="background:rgba(82,210,115,0.18);color:#A8F5C5;">Maintenance OFF</span>
+          <span class="chip">Add Deadline: 2025-01-15 17:00</span>
+          <span class="chip" style="background:rgba(255,179,71,0.18);color:#FFD8A0;">Drop Deadline: 2025-01-22 23:59</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card table-card">
+        <div class="header">
+          <h3>Admin · Sections</h3>
+          <div class="btn-row">
+            <button class="btn btn-primary">Add Section</button>
+            <button class="btn btn-ghost">Assign Instructor</button>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Course</th><th>Section</th><th>Sem/Year</th><th>Capacity</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>MTH103</td><td>A</td><td>Monsoon 2025</td><td>48/60</td><td><button class="btn btn-ghost">Timings</button></td></tr>
+            <tr><td>CSE102</td><td>B</td><td>Winter 2025</td><td>60/60</td><td><button class="btn btn-ghost">Timings</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card table-card">
+        <div class="header">
+          <h3>Instructor · Scores</h3>
+          <div class="btn-row">
+            <button class="btn btn-primary">Save Scores</button>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Component</th><th>Weight</th><th>Score</th></tr></thead>
+          <tbody>
+            <tr><td>Quiz 1</td><td>10</td><td>8.5</td></tr>
+            <tr><td>Midterm</td><td>30</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card table-card">
+        <div class="header">
+          <h3>Student · My Courses</h3>
+          <div class="btn-row">
+            <button class="btn btn-primary">Register</button>
+            <button class="btn btn-ghost">Drop</button>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Course</th><th>Status</th><th>Capacity</th></tr></thead>
+          <tbody>
+            <tr><td>PHY101</td><td><span class="chip" style="background:rgba(82,210,115,0.18);color:#A8F5C5;">ENROLLED</span></td><td>42/60</td></tr>
+            <tr><td>CSE102</td><td><span class="chip" style="background:rgba(255,179,71,0.18);color:#FFD8A0;">WAITLIST</span></td><td>60/60</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="b" class="preview">
+  <h2 class="title">Option B · Quartz Light</h2>
+  <div class="section">
+    <div class="hero">
+      <div class="header">
+        <div>
+          <h3>Role Selection</h3>
+          <p>Pick a role to continue.</p>
+        </div>
+        <div class="nav">
+          <span class="badge">Light · Crisp</span>
+          <span class="badge">Amber Accent</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="card">
+          <h3>Admin</h3><p>Manage courses, sections, settings.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary">Enter as Admin</button>
+            <span class="chip">Full Access</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Instructor</h3><p>Sections, components, scores, grades.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary">Enter as Instructor</button>
+            <span class="chip">Assessments</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Student</h3><p>Register, drop, timetable, transcript.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary">Enter as Student</button>
+            <span class="chip">Self Service</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <h3>Login</h3>
+        <div class="grid">
+          <input class="input" placeholder="Username">
+          <input class="input" placeholder="Password" type="password">
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary">Login</button>
+          <button class="btn btn-ghost">Back</button>
+        </div>
+        <p style="margin-top:8px; color:#C06A00;">Inline validation shown here if needed.</p>
+      </div>
+      <div class="card">
+        <h3>Maintenance & Deadlines</h3>
+        <p>Toggle maintenance, set add/drop deadlines.</p>
+        <div class="btn-row">
+          <span class="chip" style="background:rgba(62,180,137,0.18);color:#2E8B57;">Maintenance OFF</span>
+          <span class="chip">Add Deadline: 2025-01-15 17:00</span>
+          <span class="chip" style="background:rgba(255,179,71,0.18);color:#C06A00;">Drop Deadline: 2025-01-22 23:59</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card table-card">
+        <div class="header">
+          <h3>Admin · Sections</h3>
+          <div class="btn-row">
+            <button class="btn btn-primary">Add Section</button>
+            <button class="btn btn-ghost">Assign Instructor</button>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Course</th><th>Section</th><th>Sem/Year</th><th>Capacity</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>MTH103</td><td>A</td><td>Monsoon 2025</td><td>48/60</td><td><button class="btn btn-ghost">Timings</button></td></tr>
+            <tr><td>CSE102</td><td>B</td><td>Winter 2025</td><td>60/60</td><td><button class="btn btn-ghost">Timings</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card table-card">
+        <div class="header">
+          <h3>Instructor · Scores</h3>
+          <div class="btn-row">
+            <button class="btn btn-primary">Save Scores</button>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Component</th><th>Weight</th><th>Score</th></tr></thead>
+          <tbody>
+            <tr><td>Quiz 1</td><td>10</td><td>8.5</td></tr>
+            <tr><td>Midterm</td><td>30</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card table-card">
+        <div class="header">
+          <h3>Student · My Courses</h3>
+          <div class="btn-row">
+            <button class="btn btn-primary">Register</button>
+            <button class="btn btn-ghost">Drop</button>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Course</th><th>Status</th><th>Capacity</th></tr></thead>
+          <tbody>
+            <tr><td>PHY101</td><td><span class="chip" style="background:rgba(62,180,137,0.18);color:#2E8B57;">ENROLLED</span></td><td>42/60</td></tr>
+            <tr><td>CSE102</td><td><span class="chip" style="background:rgba(255,179,71,0.18);color:#C06A00;">WAITLIST</span></td><td>60/60</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
